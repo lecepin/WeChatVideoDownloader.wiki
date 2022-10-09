@@ -12,8 +12,8 @@ resetProxy() {
 
 while ((1)); do
 	sleep 2
-	networksetup -setsecurewebproxy "Wi-Fi" http://127.0.0.1 12889
-	networksetup -setwebproxy "Wi-Fi" http://127.0.0.1 12889
+	networksetup -setsecurewebproxy "Wi-Fi"127.0.0.1 12889
+	networksetup -setwebproxy "Wi-Fi" 127.0.0.1 12889
 	echo 保持代理中…
 done
 ```
