@@ -1,19 +1,27 @@
 ```bash
 #!/bin/bash
 trap resetProxy 0
+tput clear
+stty -echo
 
 resetProxy() {
-	networksetup -setsecurewebproxystate "Wi-Fi" off
-	networksetup -setwebproxystate "Wi-Fi" off
+  networksetup -setsecurewebproxystate "Wi-Fi" off
+  networksetup -setwebproxystate "Wi-Fi" off
 
-	echo 代理已关闭
-	exit 0
+  tput clear
+  echo 代理已关闭🚫
+  exit 0
 }
 
+processing_i=0
+processing_char=('🌍' '🌏' '🌎')
+
 while ((1)); do
-	sleep 2
-	networksetup -setsecurewebproxy "Wi-Fi"127.0.0.1 12889
-	networksetup -setwebproxy "Wi-Fi" 127.0.0.1 12889
-	echo 保持代理中…
+  sleep 2
+  networksetup -setsecurewebproxy "Wi-Fi" 127.0.0.1 12889
+  networksetup -setwebproxy "Wi-Fi" 127.0.0.1 12889
+
+  printf "保持代理中%s\r" ${processing_char[$processing_i]}
+  processing_i=$(((processing_i + 1) % ${#processing_char[@]}))
 done
 ```
